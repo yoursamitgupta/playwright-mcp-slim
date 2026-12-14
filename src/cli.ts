@@ -145,7 +145,8 @@ Options:
   -v, --version             Show version`);
 }
 
-if (require.main === module || process.argv[1]?.endsWith('cli.js')) {
+const invokedBin = process.argv[1] ?? '';
+if (invokedBin.endsWith('cli.js') || invokedBin.endsWith('playwright-mcp-slim')) {
   const { subcommand, options, help, version } = parseCliArgs(process.argv.slice(2));
   if (help) {
     printHelp();

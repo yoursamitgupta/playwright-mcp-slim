@@ -4,6 +4,11 @@
   "description": "Drop-in Playwright MCP proxy & CLI that prunes accessibility snapshot bloat by 60-75% and blocks SSRF/private-network access.",
   "license": "Apache-2.0",
   "author": "Amit Kumar Gupta",
+  "type": "module",
+  "homepage": "https://github.com/yoursamitgupta/playwright-mcp-slim#readme",
+  "bugs": {
+    "url": "https://github.com/yoursamitgupta/playwright-mcp-slim/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yoursamitgupta/playwright-mcp-slim.git"
@@ -28,7 +33,7 @@
     }
   },
   "files": [
-    "dist",
+    "dist/src",
     "LICENSE",
     "README.md",
     "SECURITY.md",
@@ -42,6 +47,7 @@
     "test": "npm run build && node --test dist/tests/*.test.js",
     "demo": "npm run build && node dist/src/cli.js demo",
     "bench": "npm run build && node dist/benchmarks/run_bench.js",
+    "prepublishOnly": "npm run clean && npm test",
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
